@@ -22,8 +22,20 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir _site
-          cp index.html styles.css script.js favicon.svg .nojekyll _site/
+          cp index.html styles.css script.js analytics.js analytics-config.js favicon.svg .nojekyll _site/
           cp -r codeatlas _site/
+      - name: Configure optional website analytics
+        env:
+          ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_ANALYTICS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          token = os.environ.get('ANALYTICS_TOKEN', '')
+          if token and not re.fullmatch(r'[a-fA-F0-9]{32}', token):
+              raise SystemExit('CLOUDFLARE_ANALYTICS_TOKEN must be the 32-character site token')
+          Path('_site/analytics-config.js').write_text('window.PORTFOLIO_ANALYTICS_TOKEN = ' + json.dumps(token) + ';\n', encoding='utf-8')
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

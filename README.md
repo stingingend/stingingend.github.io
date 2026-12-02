@@ -36,3 +36,11 @@ The intended repository is `stingingend/stingingend.github.io`. In **Settings �
 ## CodeAtlas demo
 
 The codeatlas folder is a built copy of the read-only CodeAtlas demo: static files with no server. It is generated in the CodeAtlas repository (see docs/demo.md there) with the base path /codeatlas, and copied here. Do not edit it by hand; rebuild and replace the folder to update it.
+
+## Traffic analytics
+
+Optional free Cloudflare Web Analytics works on the existing GitHub Pages address. In Cloudflare → Web Analytics, add `stingingend.github.io`, choose manual installation, and copy the 32-character **token** from the `data-cf-beacon` snippet. This is a public site identifier, not an account API key.
+
+In this GitHub repository's Settings → Secrets and variables → Actions → Variables, add `CLOUDFLARE_ANALYTICS_TOKEN` with that token, then run the Pages workflow again. The build configures `analytics-config.js`; `analytics.js` loads the beacon only when the token is valid. Without a token, no tracking script is loaded.
+
+View visits, referrers, and pages in Cloudflare → Web Analytics. Tracking starts after activation and cannot reconstruct past visits or identify individual recruiters. Ad blockers can cause undercounting. The current CodeAtlas demo link remains until the full backend app is deployed and verified.
